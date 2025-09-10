@@ -303,7 +303,7 @@ if __name__ == '__main__':
     display_messages(open_port)
     webbrowser.open("http://localhost:" + str(open_port), new=0, autoraise=True)
     sys.tracebacklimit = 1
-    socketio.run(app, debug=False, port=open_port)
+    socketio.run(app, debug=False, port=open_port,allow_unsafe_werkzeug=True)#25.9.7 添加了allow_unsafe_werkzeug=True使得程序得以运行
 
 
 
