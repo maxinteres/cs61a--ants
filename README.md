@@ -201,7 +201,7 @@ python3 ok --score
 
 从现在开始，对于所有后续的蚂蚁，尝试 python3 gui.py 以在多隧道布局中与完整的蜜蜂群对战，如果你想挑战更高的难度，可以尝试-d hard或-d extra-hard模式！如果蜜蜂数量过多难以战胜，不妨尝试创建一些新的蚂蚁类型。
 
-问题 4 (2 分)
+## 问题 4 (2 分)
 ThrowerAnt 是一种对蜜蜂的强大威胁，但其食物消耗量也较高。 在这个问题中，您将实现 ThrowerAnt 的两个子类，它们的成本较低，但对它们可以投掷的距离有限制：
 
 LongThrower 只能攻击在经过至少 5 个 entrance 位置后发现的 Bee。 它无法攻击位于同一 Place 的 Bee，也无法攻击位于其前方 4 个 Place 之内的 Bee。 如果有两只 Bee，一只距离 LongThrower 过近，另一只在其攻击范围内，LongThrower 应该攻击较远的那只 Bee，因为它在攻击范围内，而不是攻击较近的 Bee。
@@ -236,7 +236,7 @@ python3 ok -q 04
 
  结对编程？ 记得轮换驾驶员和领航员的角色。驾驶员负责操作键盘，领航员负责观察、提问和提出建议。
 
-问题 5 (3 分)
+## 问题 5 (3 分)
 实现 FireAnt，这种蚂蚁在受到伤害时会反击。 具体来说，如果它受到 amount 点伤害，它会对同一位置的所有蜜蜂造成 amount 点伤害（这被称为反弹伤害）。 当它死亡时，还会造成额外的伤害，伤害数值由 damage 属性决定，该属性在 FireAnt 类中被定义，默认值为 3。
 
 您需要重写 reduce_health 方法，并在重写的方法中调用从父类 (Ant) 继承的 reduce_health 方法（Ant 类又继承自 Insect 类），以减少当前 FireAnt 实例的生命值。 调用继承的 reduce_health 方法会使昆虫的 health 值减少 amount。如果 health 值降至零或更低，则该昆虫会从当前位置移除。
@@ -278,7 +278,7 @@ python3 ok -q 05
 
 python3 gui.py --food 10
 
-Problem 6 (1 pt)
+## Problem 6 (1 pt)
 我们将通过实现 WallAnt 来为我们光荣的基地增加一些保护，WallAnt 是一种每回合什么都不做的蚂蚁。 WallAnt 很有用，因为它具有很大的 health 值。
 
 Class	Food Cost	Initial Health
@@ -296,7 +296,7 @@ python3 ok -q 06 -u
 
 python3 ok -q 06
 
-Problem 7 (3 pt)
+## Problem 7 (3 pt)
 实现 HungryAnt，它会从所在位置 place 随机选择一只 Bee，对其造成相当于该 Bee 生命值的伤害，并将其吞噬。在吞噬一只 Bee 后，HungryAnt 必须花费 3 个回合进行咀嚼，然后才能再次进食。当 HungryAnt 正在咀嚼时，它无法进食任何 Bee。如果它的位置没有可供食用的蜜蜂，HungryAnt 将不会做任何事情。
 
 我们没有提供类头。请从头开始实现 HungryAnt 类。为其添加类属性 name，赋值为 'Hungry' (用于图形显示)，以及类属性 implemented，赋值为 True (以便在游戏中使用)。
@@ -320,9 +320,9 @@ python3 ok -q 07 -u
 
 python3 ok -q 07
 
-👩🏽‍💻👨🏿‍💻 结对编程？ 建议切换角色，以便双方都能从不同角色中获益。
+结对编程？ 建议切换角色，以便双方都能从不同角色中获益。
 
-问题 8：(3 分)
+## 问题 8：(3 分)
 现在，我们的蚂蚁非常脆弱。我们想提供一种方法来帮助它们在蜜蜂的猛攻中存活更长时间。输入 BodyguardAnt。
 
 Class	Food Cost	Initial Health
@@ -332,7 +332,7 @@ BodyguardAnt	4	2
 
 注意： 我们已将问题 8 分为三个不同的子部分。我们建议在为其编写任何代码之前，先完成每个子部分的解锁测试。您将通过每个子部分进行测试，并且每个子部分价值一分（整个问题总共三分）。
 
-问题 8a
+### 问题 8a
 BodyguardAnt 与普通蚂蚁的不同之处在于，它是一种 ContainerAnt，能够在一个 Place 中容纳并保护另一只蚂蚁。当 Bee 叮咬位于 Place 中的蚂蚁时，如果该位置存在容纳其他蚂蚁的容器蚂蚁，则只有容器蚂蚁会受到伤害。容器内的蚂蚁仍然可以执行其原有动作。如果容器死亡，被容纳的蚂蚁仍然留在该位置（并可能因此受到伤害）。
 
 每个 ContainerAnt 都有一个实例属性 ant_contained，用于存储它所容纳的蚂蚁。ant_contained 最初的值为 None，表示尚未存储任何蚂蚁。实现 store_ant 方法，使其将传入的 ant 参数赋值给 ContainerAnt 的 ant_contained 实例属性。同时，实现 ContainerAnt 的 action 方法，以便在容器蚂蚁包含其他蚂蚁时，执行被包含蚂蚁的动作。
@@ -353,7 +353,7 @@ python3 ok -q 08a -u
 
 python3 ok -q 08a
 
-问题 8b
+### 问题 8b
 修改 Ant.add_to 以允许容器和非容器蚂蚁根据以下规则占据同一位置：
 
 如果原位置的蚂蚁可以容纳新加入的蚂蚁，则两只蚂蚁共存，且原蚂蚁容纳新蚂蚁。
@@ -372,7 +372,7 @@ python3 ok -q 08b -u
 
 python3 ok -q 08b
 
-问题 8c
+### 问题 8c
 添加一个 BodyguardAnt.__init__，用于设置蚂蚁的初始生命值。这里我们不需要创建 action 方法，因为 BodyguardAnt 类会从 ContainerAnt 类继承该方法。另请注意，BodyguardAnt 不会造成任何伤害。
 
 完成 BodyguardAnt 的实现后，将其类属性 implemented 设置为 True。
@@ -385,7 +385,7 @@ python3 ok -q 08c -u
 
 python3 ok -q 08c
 
-问题 9 (2 pt)
+## 问题 9 (2 pt)
 保镖蚂蚁提供了强大的防御，但正如俗话所说，最好的防御就是进攻。TankAnt 是一种容器蚂蚁，它不仅可以保护自己位置上的蚂蚁，还能在每个回合对该位置上的所有蜜蜂造成1点伤害。和所有容器蚂蚁一样，TankAnt 允许其包含的蚂蚁在每个回合执行它们的动作。
 
 Class	Food Cost	Initial Health
@@ -419,7 +419,7 @@ python3 ok --score
 
 恭喜！您已完成此项目的第 2 阶段！
 
-第 3 阶段：水与力量
+# 第 3 阶段：水与力量
 在最后阶段，您将通过引入一种新型地点和能够占据该地点的新蚂蚁来为游戏添加最后一击。其中一只蚂蚁是所有蚂蚁中最重要的：蚁后！
 
 问题 10 (1 分)
