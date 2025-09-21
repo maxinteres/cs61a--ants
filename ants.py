@@ -52,7 +52,7 @@ class Insect:
     next_id = 0  # Every insect gets a unique id number
     damage = 0
     # ADD CLASS ATTRIBUTES HERE
-
+    is_waterproof=False
     def __init__(self, health, place=None):
         """Create an Insect with a health amount and a starting PLACE."""
         self.health = health
@@ -359,7 +359,19 @@ class ProtectorAnt(ContainerAnt):
     # END Problem 8c
 
 # BEGIN Problem 9
-# The TankAnt class
+class TankAnt(ContainerAnt):
+    name='Tank'
+    implemented = True
+    food_cost=6
+    damage=1
+    def __init__(self,health=2):
+        super().__init__(health)
+    def action(self,gamestate):
+        super().action(gamestate)
+        bees=self.place.bees[:]
+        for bee in bees:
+            bee.reduce_health(self.damage)
+        
 # END Problem 9
 
 
@@ -370,11 +382,17 @@ class Water(Place):
         """Add an Insect to this place. If the insect is not waterproof, reduce
         its health to 0."""
         # BEGIN Problem 10
-        "*** YOUR CODE HERE ***"
+        super().add_insect(insect)
+        if not insect.is_waterproof:
+            insect.reduce_health(insect.health)
         # END Problem 10
 
 # BEGIN Problem 11
-# The ScubaThrower class
+class ScubaThrower(ThrowerAnt):
+    is_waterproof=True
+    name='Scuba'
+    implemented=True
+    food_cost=6
 # END Problem 11
 
 
@@ -504,7 +522,7 @@ class Bee(Insect):
 
     name = 'Bee'
     damage = 1
-
+    is_waterproof=True
 
     def sting(self, ant):
         """Attack an ANT, reducing its health by 1."""
