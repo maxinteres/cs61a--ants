@@ -105,6 +105,7 @@ class Ant(Insect):
     implemented = False  # Only implemented Ant classes should be instantiated
     food_cost = 0
     is_container = False
+    doubled = False
     # ADD CLASS ATTRIBUTES HERE
 
     def __init__(self, health=1):
@@ -147,7 +148,9 @@ class Ant(Insect):
     def double(self):
         """Double this ants's damage, if it has not already been doubled."""
         # BEGIN Problem 12
-        "*** YOUR CODE HERE ***"
+        if not self.doubled:
+            self.damage=2*self.damage
+            self.doubled=True
         # END Problem 12
 
 
@@ -344,7 +347,10 @@ class ContainerAnt(Ant):
         if self.ant_contained:
             self.ant_contained.action(gamestate)
         # END Problem 8a
-
+    def double(self):
+        super().double()
+        if self.ant_contained:
+            self.ant_contained.double()
 
 class ProtectorAnt(ContainerAnt):
     """ProtectorAnt provides protection to other Ants."""
@@ -403,7 +409,7 @@ class QueenAnt(ThrowerAnt):
     food_cost = 7
     # OVERRIDE CLASS ATTRIBUTES HERE
     # BEGIN Problem 12
-    implemented = False   # Change to True to view in the GUI
+    implemented = True   # Change to True to view in the GUI
     # END Problem 12
 
     def action(self, gamestate):
@@ -411,7 +417,12 @@ class QueenAnt(ThrowerAnt):
         in her tunnel.
         """
         # BEGIN Problem 12
-        "*** YOUR CODE HERE ***"
+        super().action(gamestate)
+        p=self.place.exit
+        while p:
+            if p.ant:
+                p.ant.double()
+            p=p.exit
         # END Problem 12
 
     def reduce_health(self, amount):
@@ -419,7 +430,9 @@ class QueenAnt(ThrowerAnt):
         remaining, signal the end of the game.
         """
         # BEGIN Problem 12
-        "*** YOUR CODE HERE ***"
+        super().reduce_health(amount)
+        if self.health<=0:
+            ants_lose()
         # END Problem 12
 
 
